@@ -1,81 +1,63 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>World Language Translator</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Language Translator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
-    <header class="top">
-      <div class="logo">🌍</div>
-      <div>
-        <p class="eyebrow">TRANSLATE WITHOUT BORDERS</p>
-        <h1>World Language Translator</h1>
-        <p class="sub">Terjemahkan teks ke berbagai bahasa dari seluruh dunia.</p>
-      </div>
-    </header>
+    <main>
+        <header>
+            <div>🌍</div>
+            <section>
+                <small>TRANSLATE WITHOUT BORDERS</small>
+                <h1>World Language Translator</h1>
+                <p>Terjemahkan teks ke berbagai bahasa.</p>
+            </section>
+        </header>
 
-    <section class="translator card">
-      <div class="language-row">
-        <label class="field">
-          <span>Bahasa asal</span>
-          <select id="sourceLang">
-            <option value="auto">Deteksi otomatis</option>
-          </select>
-        </label>
-        <button id="swapBtn" class="swap" type="button" title="Tukar bahasa" aria-label="Tukar bahasa">⇄</button>
-        <label class="field">
-          <span>Terjemahkan ke</span>
-          <select id="targetLang">
-            <option value="">Memuat bahasa…</option>
-          </select>
-        </label>
-      </div>
+        <article>
+            <div class="langs">
+                <label>
+                    Bahasa asal
+                    <select id="source"></select>
+                </label>
 
-      <div class="text-grid">
-        <label class="text-panel">
-          <span class="panel-head">Teks yang ingin diterjemahkan <small id="charCount">0 / 5000</small></span>
-          <textarea id="inputText" maxlength="5000" placeholder="Ketik atau tempel kalimat di sini…"></textarea>
-          <div class="panel-actions">
-            <button id="clearBtn" class="text-btn" type="button">Hapus teks</button>
-          </div>
-        </label>
-        <div class="text-panel result-panel">
-          <div class="panel-head">Hasil terjemahan</div>
-          <div id="outputText" class="output" aria-live="polite">Hasil terjemahan akan muncul di sini.</div>
-          <div class="panel-actions">
-            <button id="copyBtn" class="text-btn" type="button">Salin hasil</button>
-            <button id="speakBtn" class="text-btn" type="button">🔊 Dengarkan</button>
-          </div>
-        </div>
-      </div>
+                <button id="swap" type="button" aria-label="Tukar bahasa">⇄</button>
 
-      <button id="translateBtn" class="translate-btn" type="button">Terjemahkan sekarang <span>→</span></button>
-      <p id="status" class="status" role="status">Menghubungkan daftar bahasa…</p>
-    </section>
+                <label>
+                    Terjemahkan ke
+                    <select id="target"></select>
+                </label>
+            </div>
 
-    <details class="settings card">
-      <summary>Pengaturan layanan terjemahan</summary>
-      <p class="hint">Aplikasi ini mengambil daftar bahasa dari server penerjemah. Setiap server punya dukungan bahasa yang berbeda.</p>
-      <label class="field">
-        <span>Alamat API LibreTranslate</span>
-        <input id="apiUrl" type="url" value="https://translate.argosopentech.com" placeholder="https://alamat-server">
-      </label>
-      <label class="field">
-        <span>API key (jika server memerlukannya)</span>
-        <input id="apiKey" type="password" placeholder="Opsional — jangan masukkan kunci rahasia ke repo publik">
-      </label>
-      <button id="reloadLangBtn" class="secondary-btn" type="button">Muat ulang daftar bahasa</button>
-    </details>
+            <div class="panels">
+                <label>
+                    Teks yang ingin diterjemahkan
+                    <textarea id="input" placeholder="Ketik atau tempel kalimat…"></textarea>
+                    <button id="clear" type="button">Hapus teks</button>
+                </label>
 
-    <footer>
-      <p>Catatan: tidak ada penerjemah yang mendukung semua bahasa di dunia. Bahasa daerah seperti Bali atau Jawa hanya bisa dipilih jika tersedia pada server/API yang digunakan.</p>
-      <p>Didukung oleh LibreTranslate · GitHub Pages ready</p>
-    </footer>
-  </main>
-  <script src="script.js"></script>
+                <section>
+                    Hasil terjemahan
+                    <div id="output">Hasil terjemahan akan muncul di sini.</div>
+                    <button id="copy" type="button">Salin hasil</button>
+                    <button id="speak" type="button">🔊 Dengarkan</button>
+                </section>
+            </div>
+
+            <button id="go" type="button">Terjemahkan sekarang →</button>
+            <p id="status">Siap digunakan.</p>
+        </article>
+
+        <footer>
+            Memakai MyMemory API. Layanan gratis memiliki batas penggunaan harian.
+            Tidak semua bahasa atau pasangan bahasa tersedia.
+            Bahasa Bali belum didukung dalam daftar pilihan API ini.
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
