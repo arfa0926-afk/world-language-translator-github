@@ -1,27 +1,16 @@
-# World Language Translator
+# World Language Translator v2
 
-Website penerjemah berbasis HTML, CSS, dan JavaScript. Bisa di-host dengan GitHub Pages.
+Versi ini mengganti LibreTranslate yang gagal diakses dengan MyMemory API.
 
-## Cara memasang di GitHub
+## Update GitHub
+1. Buka repository GitHub kamu.
+2. Ganti isi `index.html`, `style.css`, dan `script.js` dengan file versi ini (Edit/pensil → tempel isi → Commit changes), atau upload ketiganya dan pilih replace.
+3. Tunggu GitHub Pages memperbarui situs, lalu refresh.
 
-1. Buat repository baru di GitHub, misalnya `world-language-translator`.
-2. Upload `index.html`, `style.css`, dan `script.js` ke halaman utama repository.
-3. Buka **Settings → Pages**.
-4. Pada bagian Build and deployment, pilih **Deploy from a branch**.
-5. Pilih branch `main` dan folder `/ (root)`, lalu tekan **Save**.
-6. Tunggu GitHub Pages menerbitkan alamat website.
-
-## API dan dukungan bahasa
-
-Aplikasi menggunakan API yang kompatibel dengan LibreTranslate. Daftar bahasa dimuat dari endpoint `/languages`, dan terjemahan dikirim ke endpoint `/translate`.
-
-Alamat server awal yang dicoba: `https://translate.argosopentech.com`. Jika tidak bisa digunakan, buka **Pengaturan layanan terjemahan** di website dan masukkan alamat instance LibreTranslate lain yang masih aktif. Beberapa server memerlukan API key.
-
-**Penting:**
-- Tidak ada layanan yang benar-benar mendukung seluruh bahasa di dunia.
-- Daftar bahasa bergantung pada model yang tersedia di server.
-- Bahasa daerah seperti Bali/Jawa mungkin tidak tersedia pada server yang dipakai.
-- Server publik bisa lambat, membatasi permintaan, atau berhenti sewaktu-waktu.
-- Jangan memasukkan API key rahasia/berbayar ke repository publik. Website statis mengirim key dari browser sehingga pengunjung dapat melihatnya.
-
-Dokumentasi API: https://docs.libretranslate.com/guides/api_usage/
+## Catatan
+- MyMemory memakai kode bahasa asal dan tujuan yang eksplisit.
+- Setiap permintaan dibatasi sekitar 500 byte; script memecah teks panjang.
+- Penggunaan anonim gratis dibatasi 5.000 karakter per hari (dapat berubah).
+- Daftar bahasa bukan jaminan semua pasangan bahasa tersedia.
+- Bahasa Bali tidak tersedia di daftar pilihan versi ini. Jawa bukan pengganti Bali.
+- Dokumentasi: https://mymemory.translated.net/doc/spec.php
